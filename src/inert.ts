@@ -10,7 +10,7 @@ function applyInert(element: Element): boolean {
 
   const count = counts.get(element) ?? 0;
   counts.set(element, count + 1);
-  !count && element.setAttribute('inert', '');
+  count || element.setAttribute('inert', '');
   return true;
 }
 

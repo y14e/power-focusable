@@ -1,6 +1,6 @@
 {
   "name": "power-focusable",
-  "version": "4.5.12",
+  "version": "4.5.13",
   "description": "High-precision focus management utility with full composed tree support",
   "keywords": [
     "a11y",
