@@ -29,9 +29,9 @@ export function inertOutside(element: Element): () => void {
     }
   }
 
-  const elements: Element[] = [];
-  traverse(element, (e) => applyInert(e) && elements.push(e));
-  return () => elements.map(restoreInert);
+  const outsides: Element[] = [];
+  traverse(element, (e) => applyInert(e) && outsides.push(e));
+  return () => outsides.map(restoreInert);
 }
 
 function restoreInert(element: Element): void {
