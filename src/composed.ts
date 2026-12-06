@@ -56,6 +56,6 @@ export function getComposedSiblings(element: Element): Element[] {
     ? (parent instanceof HTMLSlotElement
         ? parent.assignedElements({ flatten: true })
         : getComposedChildren(parent)
-      ).filter((s) => s !== element)
+      ).filter((e) => e !== element)
     : [];
 }
