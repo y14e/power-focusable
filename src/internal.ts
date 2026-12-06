@@ -146,20 +146,20 @@ export function normalizeRadioGroup(elements: ReadonlyArray<Element>): Element[]
   for (const v of map.values()) {
     for (const w of v.values()) {
       for (const x of w.values()) {
-        const radio = x.find((r) => r.checked) ?? x[0];
+        const radio = x.find((y) => y.checked) ?? x[0];
         radio && placeholder.add(radio);
       }
     }
   }
 
   return elements.filter(
-    (e) => !(e instanceof HTMLInputElement) || !isUngroupedRadio(e) || placeholder.has(e),
+    (v) => !(v instanceof HTMLInputElement) || !isUngroupedRadio(v) || placeholder.has(v),
   );
 }
 
 export function sortByTabIndex(elements: ReadonlyArray<Element>): Element[] {
   return elements
-    .filter((e) => getTabIndex(e) > 0)
+    .filter((v) => getTabIndex(v) > 0)
     .sort((a, b) => getTabIndex(a) - getTabIndex(b))
-    .concat(elements.filter((e) => getTabIndex(e) <= 0));
+    .concat(elements.filter((v) => getTabIndex(v) <= 0));
 }
