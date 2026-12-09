@@ -72,7 +72,7 @@ export function hasFocusable(
 
 export function isFocusable(
   element: Element,
-  options: { skipNegativeTabIndexCheck?: boolean; skipVisibilityCheck?: boolean } = {},
+  options: Partial<Pick<Options, 'skipNegativeTabIndexCheck' | 'skipVisibilityCheck'>> = {},
 ): boolean {
   if (!(element instanceof Element)) {
     console.warn('Invalid element');
