@@ -26,9 +26,7 @@ export function getFocusables(
   const candidates: Element[] = [];
 
   if (!composed && !include) {
-    for (const match of container.querySelectorAll(
-      !skipNegativeTabIndexCheck ? FOCUSABLE_SELECTOR : FOCUSABLE_SELECTOR_WITH_NEGATIVE_TABINDEX,
-    )) {
+    for (const match of container.querySelectorAll(getSelector(skipNegativeTabIndexCheck))) {
       match &&
         isFocusable(match, { skipNegativeTabIndexCheck, skipVisibilityCheck }) &&
         candidates.push(match);
@@ -93,11 +91,7 @@ export function isFocusable(
     return false;
   }
 
-  if (
-    !element.matches(
-      !skipNegativeTabIndexCheck ? FOCUSABLE_SELECTOR : FOCUSABLE_SELECTOR_WITH_NEGATIVE_TABINDEX,
-    )
-  ) {
+  if (!element.matches(getSelector(skipNegativeTabIndexCheck))) {
     return false;
   }
 
@@ -117,6 +111,10 @@ export function isFocusable(
   }
 
   return true;
+}
+
+function getSelector(skip: boolean): string {
+  return !skip ? FOCUSABLE_SELECTOR : FOCUSABLE_SELECTOR_WITH_NEGATIVE_TABINDEX;
 }
 
 export type { Options as PowerFocusableOptions };
