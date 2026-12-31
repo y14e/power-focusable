@@ -13,11 +13,11 @@ export function getActiveElement(): Element | null {
 }
 
 export function getTabIndex(element: Element): number {
-  return 'tabIndex' in element ? Number(element.tabIndex) : -1;
+  return Number(element.getAttribute('tabindex') ?? -1);
 }
 
 export function isDisabled(element: Element): boolean {
-  return 'disabled' in element && !!element.disabled;
+  return element.hasAttribute('disabled');
 }
 
 export function isFormControl(element: Element): boolean {
@@ -25,7 +25,7 @@ export function isFormControl(element: Element): boolean {
 }
 
 export function isInert(element: Element): boolean {
-  return 'inert' in element && !!element.inert;
+  return element.hasAttribute('inert');
 }
 
 export function isUngroupedRadio(input: HTMLInputElement): boolean {
